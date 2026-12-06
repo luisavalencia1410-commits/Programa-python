@@ -1,0 +1,26 @@
+#Nombre del estudiante: Luisa Fernanda Valencia Ocampo
+#Grupo: 226
+#Programa: Ingenieria en inteligencia Artificial y ciencia de datos
+#Codigo fuente: Autoria propia
+#Centro: CEAD Medellín 
+
+# 1 Matriz de inventario: [codigo, nombre, stock actual, stock_minimo_requerido]
+inventario=[
+["MAQ-001","Polvo Traslucido Maria salome #3 perla",4, 2],
+["MAQ-002","Rubor salmon Naylen", 2, 5],
+["MAQ-003","Corrector de ojeras samy #3",2,6],
+["MAQ-004","Pestañina vogue pestañas de muñeca",5,5],
+["MAQ-005","Esmalte masglo novia", 3, 7],
+]
+
+# 2 Función para calcular según la regla de reabastecimiento
+def calcular_cantidad_a_pedir (stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+# 3 Recorrido de la matriz y mostrar reporte final
+for codigo, nombre, stock_actual, stock_minimo in inventario:
+    cantidad=calcular_cantidad_a_pedir (stock_actual, stock_minimo)
+    print(nombre, ":", cantidad)
+
